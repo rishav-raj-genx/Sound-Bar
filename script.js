@@ -1,4 +1,3 @@
-/* filepath: /Users/eren/Documents/JavaScript/Sound_Bar/script.js */
 const sounds = [
   { name: "Kick", type: "sine", startFreq: 140, endFreq: 60, duration: 0.2, gain: 0.8 },
   { name: "Snare", type: "triangle", startFreq: 300, endFreq: 220, duration: 0.16, gain: 0.6 },
@@ -44,7 +43,7 @@ function playSound(sound) {
   oscillator.frequency.setValueAtTime(sound.startFreq, ctx.currentTime);
   oscillator.frequency.exponentialRampToValueAtTime(sound.endFreq, ctx.currentTime + sound.duration);
 
-  const gainValue = (sound.gain || 0.7) * masterVolume;
+  const gainValue = Math.max(0.0001, (sound.gain || 0.7) * masterVolume);
   gainNode.gain.setValueAtTime(0.0001, ctx.currentTime);
   gainNode.gain.exponentialRampToValueAtTime(gainValue, ctx.currentTime + 0.01);
   gainNode.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + sound.duration);
@@ -82,6 +81,7 @@ function stopAllSounds() {
 
 sounds.forEach((sound) => {
   const button = document.createElement("button");
+  button.type = "button";
   button.className = "pad";
   button.textContent = sound.name;
   button.addEventListener("click", () => playSound(sound));

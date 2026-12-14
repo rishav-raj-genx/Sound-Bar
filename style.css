@@ -76,13 +76,13 @@ button:hover {
 }
 
 .stop-btn {
-  background: #ff4f4f;
+  background: #dc2626;
   color: white;
   margin-left: auto;
 }
 
 .stop-btn:hover {
-  background: #ff7e7e;
+  background: #b91c1c;
 }
 
 .pads {
